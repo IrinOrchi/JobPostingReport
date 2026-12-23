@@ -333,7 +333,13 @@ export class ServiceWiseJobPostings implements OnInit {
 
   fetchJobs(isPagination: boolean = false): void {
     if (this.allDataFetched && !this.isSearchMode) {
+      this.totalCount = this.allJobs.length > 0 ? (this.allJobs[0].totalRow ?? this.allJobs.length) : 0;
       this.jobs = this.getPagedAllJobs();
+      if (!isPagination) {
+        this.animateCount(this.totalCount);
+      } else {
+        this.displayCount = this.totalCount;
+      }
       return;
     }
 
@@ -754,9 +760,13 @@ export class ServiceWiseJobPostings implements OnInit {
       'Publish Date': job.publishDate ? new Date(job.publishDate).toLocaleString() : '-',
       'Deadline': job.deadLine ? new Date(job.deadLine).toLocaleString() : '-',
       'Status': this.getLiveStatusLabel(job.liveOrNot) || '-',
-      'Job Summary': job.summaryView || 0,
-      'Job Details': job.detailView || 0,
-      'Total Apply': job.totalApply
+      'Job Summary (Backend)': job.summaryView || 0,
+      'Job Summary (Frontend)': job.summaryViewClient || 0,
+      'Job Details (Backend)': job.detailView || 0,
+      'Job Details (Frontend)': job.detailsViewClient || 0,
+      'Total Apply': job.totalApply,
+      'Apply Views (Backend)': job.applyView || 0,
+      'Apply Views (Frontend)': job.applyViewClient || 0
     }));
 
 

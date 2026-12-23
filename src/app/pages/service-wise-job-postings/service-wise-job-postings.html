@@ -469,15 +469,43 @@
                   <span class="date-text">{{ job.deadLine | date:'yyyy-MM-dd HH:mm:ss' }}</span>
                 </td>
                 <td class="col-summary">
-                  <span class="stat-value">{{ job.summaryView || 0 }}</span>
+                  <div class="stat-container">
+                    <div class="stat-row">
+                      <span class="stat-lbl">Backend:</span>
+                      <span class="stat-val">{{ job.summaryView || 0 }}</span>
+                    </div>
+                    <div class="stat-row stat-row-frontend">
+                      <span class="stat-lbl">Frontend:</span>
+                      <span class="stat-val">{{ job.summaryViewClient || 0 }}</span>
+                    </div>
+                  </div>
                 </td>
                 <td class="col-details">
-                  <span class="stat-value">{{ job.detailView || 0 }}</span>
+                  <div class="stat-container">
+                    <div class="stat-row">
+                      <span class="stat-lbl">Backend:</span>
+                      <span class="stat-val">{{ job.detailView || 0 }}</span>
+                    </div>
+                    <div class="stat-row stat-row-frontend">
+                      <span class="stat-lbl">Frontend:</span>
+                      <span class="stat-val">{{ job.detailsViewClient || 0 }}</span>
+                    </div>
+                  </div>
                 </td>
                 <td class="col-apply">
-                  <div style="display: flex; flex-direction: column; align-items: center; gap: 2px;">
-                    <span class="apply-count">{{ job.totalApply }}</span>
-                    <span style="font-size: 0.65rem; color: var(--text-muted);">Views: {{ job.applyView || 0 }}</span>
+                  <div class="stat-container">
+                    <div class="stat-row stat-row-apply">
+                      <span class="stat-lbl">Total Apply:</span>
+                      <span class="stat-val">{{ job.totalApply }}</span>
+                    </div>
+                    <div class="stat-row">
+                      <span class="stat-lbl">Backend:</span>
+                      <span class="stat-val">{{ job.applyView || 0 }}</span>
+                    </div>
+                    <div class="stat-row stat-row-frontend">
+                      <span class="stat-lbl">Frontend:</span>
+                      <span class="stat-val">{{ job.applyViewClient || 0 }}</span>
+                    </div>
                   </div>
                 </td>
               </tr>

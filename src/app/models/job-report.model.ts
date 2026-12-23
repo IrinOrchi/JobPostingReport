@@ -28,6 +28,9 @@ export interface JobReportItem {
   jobDetails?: number;
   jobDetailsLink?: string;
   liveOrNot?: number;
+  summaryViewClient?: number;
+  detailsViewClient?: number;
+  applyViewClient?: number;
 }
 
 export interface JobReportResponse {

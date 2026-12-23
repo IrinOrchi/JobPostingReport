@@ -893,7 +893,7 @@ tbody td.col-company {
   height: 7px;
   border-radius: 50%;
   position: relative;
-  margin-top: 3px; 
+  margin-top: 3px;
 }
 
 .dot-live {
@@ -930,15 +930,66 @@ tbody td.col-company {
 }
 
 .col-summary {
-  width: 6%;
+  width: 8.5%;
 }
 
 .col-details {
-  width: 6%;
+  width: 8.5%;
 }
 
 .col-apply {
-  width: 6%;
+  width: 8.5%;
+}
+
+.stat-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 100%;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 135px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  gap: 8px;
+  margin: 0 auto;
+}
+
+.stat-lbl {
+  color: var(--text-secondary);
+}
+
+.stat-val {
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-row-frontend {
+  .stat-lbl {
+    color: var(--primary);
+  }
+
+  .stat-val {
+    color: var(--primary);
+  }
+}
+
+.stat-row-apply {
+  border-bottom: 1.5px solid var(--border-light);
+  padding-bottom: 2px;
+  margin-bottom: 2px;
+
+  .stat-lbl,
+  .stat-val {
+    font-weight: 800;
+    color: var(--text-primary);
+  }
 }
 
 .sl-badge {
