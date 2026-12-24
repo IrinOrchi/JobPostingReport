@@ -38,6 +38,16 @@ export interface JobReportResponse {
   data: JobReportItem[];
 }
 
+export interface JobReportEventDataItem {
+  key: string;
+  value: JobReportItem[] | unknown;
+}
+
+export interface JobReportEventEnvelope {
+  eventType: number;
+  eventData: JobReportEventDataItem[];
+}
+
 export interface ServiceType {
   value: string;
   label: string;

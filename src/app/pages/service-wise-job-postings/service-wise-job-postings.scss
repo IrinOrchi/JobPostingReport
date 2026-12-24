@@ -889,43 +889,50 @@ tbody td.col-company {
 .live-dot {
   flex-shrink: 0;
   display: inline-block;
-  width: 7px;
-  height: 7px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   position: relative;
-  margin-top: 3px;
+  margin-top: 2px;
 }
 
 .dot-live {
-  background: #4ac276;
-  box-shadow: 0 0 0 2px rgba(74, 222, 128, .25);
+  z-index: 0;
+  background: #16a34a;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, .35);
 
   &::after {
     content: '';
     position: absolute;
-    inset: -3px;
+    z-index: -1;
+    inset: -4px;
     border-radius: 50%;
-    background: rgba(74, 222, 128, .18);
-    animation: dotPulse 2s ease-in-out infinite;
+    background: rgba(34, 197, 94, .45);
+    animation: dotPulse 1.4s ease-out infinite;
   }
 }
 
 .dot-expired {
-  background: #f87171;
-  box-shadow: 0 0 0 2px rgba(248, 113, 113, .22);
+  background: #dc2626;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, .3);
 }
 
 @keyframes dotPulse {
-
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: .6;
+  0% {
+    transform: scale(.70);
+    opacity: .75;
   }
 
-  50% {
-    transform: scale(1.5);
-    opacity: .15;
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot-live,
+  .dot-live::after {
+    animation: none;
   }
 }
 
