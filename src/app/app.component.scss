@@ -1,3 +1,56 @@
 :host {
   display: block;
 }
+
+.report-top-nav {
+  background: #ffffff;
+  border-bottom: 1px solid #e4e4e7;
+  padding: 10px 32px;
+}
+
+.report-top-nav__inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.report-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px;
+  border-radius: 7px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: #0369a1;
+  background: #ffffff;
+  border: 1.5px solid #bae6fd;
+  transition: all 0.2s ease;
+  cursor: pointer;
+
+  &:hover:not(.active) {
+    background: #f0f9ff;
+    border-color: #0369a1;
+  }
+
+  &.active {
+    background: #0369a1;
+    color: #ffffff;
+    border-color: #0369a1;
+    box-shadow: 0 2px 8px rgba(3, 105, 161, 0.25);
+  }
+}
+
+@media (max-width: 640px) {
+  .report-top-nav {
+    padding: 10px 16px;
+  }
+
+  .report-nav-btn {
+    padding: 7px 12px;
+    font-size: 0.8rem;
+  }
+}
