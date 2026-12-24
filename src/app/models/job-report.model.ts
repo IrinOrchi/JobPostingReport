@@ -59,3 +59,27 @@ export interface ServiceTypeDropdownOption {
   jobType: string | null;
   RegionalJob: number | null;
 }
+
+export interface CallUpTeamReportItem {
+  companyId: number;
+  companyName: string;
+  jpId: number;
+  jobTitle: string;
+  jobCategory: string;
+  jobLevel: string;
+  experience: string;
+  deadline: string;
+  contactPersonName: string;
+  phoneNumber: string;
+  jobDetailsLink?: string;
+  liveOrNot?: number;
+  isApplyOnline?: boolean | number;
+  totalRow?: number;
+}
+
+export interface CallUpTeamReportResult {
+  items: CallUpTeamReportItem[];
+  totalJobs: number;
+  uniqueCompanies: number;
+  applyOnlineJobs: number;
+}

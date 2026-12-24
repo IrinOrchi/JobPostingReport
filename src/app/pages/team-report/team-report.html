@@ -1,1 +1,331 @@
-<p>team-report works!</p>
+<div class="page-wrapper">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <div class="header-title-group">
+        <div class="header-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="page-title">Call-up Team Report</h1>
+          <p class="page-subtitle">Job Posting Overview</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Panel -->
+  <div class="panel search-panel">
+    <div class="panel-header">
+      <div class="panel-header-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+      </div>
+      <span>Search Panel</span>
+    </div>
+    <div class="panel-body">
+      <div class="search-form search-form--nowrap">
+        <div class="form-group">
+          <label class="form-label" for="teamFromDate">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 2v4" />
+              <path d="M16 2v4" />
+              <rect width="18" height="18" x="3" y="4" rx="2" />
+              <path d="M3 10h18" />
+              <path d="M8 14h.01" />
+              <path d="M12 14h.01" />
+              <path d="M16 14h.01" />
+              <path d="M8 18h.01" />
+              <path d="M12 18h.01" />
+              <path d="M16 18h.01" />
+            </svg>
+            FROM DATE <span class="label-hint">(Publish Date)</span>
+          </label>
+          <div class="input-wrapper">
+            <input type="date" #fromDateInput (click)="fromDateInput.showPicker()" id="teamFromDate" class="form-input"
+              [ngModel]="fromDate" (ngModelChange)="onFromDateChange($event)" [min]="minDateStr" [max]="todayStr" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="teamToDate">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 2v4" />
+              <path d="M16 2v4" />
+              <rect width="18" height="18" x="3" y="4" rx="2" />
+              <path d="M3 10h18" />
+              <path d="M8 14h.01" />
+              <path d="M12 14h.01" />
+              <path d="M16 14h.01" />
+              <path d="M8 18h.01" />
+              <path d="M12 18h.01" />
+              <path d="M16 18h.01" />
+            </svg>
+            TO DATE <span class="label-hint">(Publish Date)</span>
+          </label>
+          <div class="input-wrapper">
+            <input type="date" #toDateInput (click)="toDateInput.showPicker()" id="teamToDate" class="form-input"
+              [ngModel]="toDate" (ngModelChange)="onToDateChange($event)" [min]="toDateMin" [max]="todayStr" />
+          </div>
+        </div>
+
+        @if (dateRangeError) {
+        <p class="date-range-error" role="alert">{{ dateRangeError }}</p>
+        }
+
+        <div class="form-group form-group--action">
+          <label class="form-label invisible">Submit</label>
+          <button id="teamSubmitBtn" class="submit-btn" (click)="onSubmit()" [disabled]="isLoading || !isDateRangeValid">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <span>{{ isLoading ? 'Loading...' : 'Submit' }}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results Panel -->
+  <div class="panel results-panel">
+    <div class="panel-header">
+      <div class="panel-header-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="8" y1="6" x2="21" y2="6" />
+          <line x1="8" y1="12" x2="21" y2="12" />
+          <line x1="8" y1="18" x2="21" y2="18" />
+          <line x1="3" y1="6" x2="3.01" y2="6" />
+          <line x1="3" y1="12" x2="3.01" y2="12" />
+          <line x1="3" y1="18" x2="3.01" y2="18" />
+        </svg>
+      </div>
+      <span>Call-up Team Report – Job Posting</span>
+    </div>
+
+    <div class="panel-body">
+
+      @if (!hasSearched) {
+      <div class="no-search-placeholder">
+        <div class="placeholder-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+            <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+            <line x1="9" y1="12" x2="15" y2="12" />
+            <line x1="9" y1="16" x2="13" y2="16" />
+          </svg>
+        </div>
+        <h3 class="placeholder-title">Select Date Range to Generate Report</h3>
+        <p class="placeholder-desc">
+          Please select a <strong>From Date</strong> and <strong>To Date</strong> from the search panel above,
+          then click <strong>Submit</strong> to load the Call-up Team Report.
+        </p>
+      </div>
+      }
+
+      @if (hasSearched) {
+      <!-- Table Controls Top -->
+      <div class="table-controls">
+        <div class="page-size-control">
+          <span class="control-label">Records per page</span>
+          <select id="teamPageSizeSelect" class="page-size-select" [(ngModel)]="pageSize"
+            (ngModelChange)="onPageSizeChange()">
+            @for (opt of pageSizeOptions; track opt) {
+            <option [ngValue]="opt">{{ opt }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="summary-badges">
+          <div class="stat-badge stat-badge--blue">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z" />
+              <path d="M2 17l10 5 10-5" />
+              <path d="M2 12l10 5 10-5" />
+            </svg>
+            <span>Total Jobs</span>
+            <strong class="count-animate">{{ displayTotalJobs | number }}</strong>
+          </div>
+
+          <div class="stat-badge stat-badge--green">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+            </svg>
+            <span>Unique Companies</span>
+            <strong class="count-animate">{{ displayUniqueCompanies | number }}</strong>
+          </div>
+
+          <div class="stat-badge stat-badge--green">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            <span>Apply Online Jobs</span>
+            <strong class="count-animate">{{ displayApplyOnlineJobs | number }}</strong>
+          </div>
+        </div>
+
+        <button class="download-excel-btn" (click)="exportToExcel()"
+          [disabled]="isLoading || isExporting || rows.length === 0" title="Download as Excel">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>{{ isExporting ? 'Exporting...' : 'Download Excel' }}</span>
+        </button>
+
+        @if (totalPages > 1) {
+        <div class="pagination">
+          <button class="page-btn nav-btn" (click)="prevPage()" [disabled]="currentPage === 1" title="Previous">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+          @for (page of visiblePages; track page) {
+          @if (page !== '...') {
+          <button class="page-btn" [class.active]="currentPage === page" (click)="goToPage(page)">{{ page }}</button>
+          } @else {
+          <span class="page-ellipsis">…</span>
+          }
+          }
+          <button class="page-btn nav-btn" (click)="nextPage()" [disabled]="currentPage === totalPages" title="Next">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div>
+        }
+      </div>
+
+      @if (errorMessage) {
+      <div class="error-banner" role="alert">{{ errorMessage }}</div>
+      }
+
+      @if (isLoading) {
+      <div class="loading-overlay">
+        <div class="spinner"></div>
+        <span>Loading records...</span>
+      </div>
+      }
+
+      @if (!isLoading) {
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th class="col-sl">S.L</th>
+              <th class="col-company-id">CP_ID</th>
+              <th class="col-company">COMPANY</th>
+              <th class="col-jp">JP_ID</th>
+              <th class="col-title">JOB TITLE</th>
+              <th class="col-category">JOB CATEGORY</th>
+              <th class="col-level">JOB LEVEL</th>
+              <th class="col-experience">EXPERIENCE<br />(MIN-MAX)</th>
+              <th class="col-deadline">DEADLINE</th>
+              <th class="col-contact">CONTACT PERSON NAME</th>
+              <th class="col-phone">PHONE NUMBER</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of rows; track row.jpId + '-' + $index; let i = $index) {
+            <tr class="data-row" [class.row-alt]="i % 2 === 1">
+              <td class="col-sl">
+                <span class="sl-badge">{{ getSerialNumber(i) }}</span>
+              </td>
+              <td class="col-company-id">{{ row.companyId }}</td>
+              <td class="col-company">{{ row.companyName }}</td>
+              <td class="col-jp">{{ row.jpId }}</td>
+              <td class="col-title">
+                <span class="title-cell">
+                  @if (row.liveOrNot !== undefined && row.liveOrNot !== null) {
+                  <span class="live-dot" [class.dot-live]="row.liveOrNot !== 0"
+                    [class.dot-expired]="row.liveOrNot === 0"
+                    [title]="row.liveOrNot === 0 ? 'Expired' : 'Live'"></span>
+                  }
+                  @if (row.jobDetailsLink) {
+                  <a href="javascript:void(0)" (click)="openJobDetails(row.jobDetailsLink)"
+                    class="link-primary job-title-link">{{ row.jobTitle }}</a>
+                  } @else {
+                  <span class="job-title-text">{{ row.jobTitle }}</span>
+                  }
+                </span>
+              </td>
+              <td class="col-category">{{ row.jobCategory }}</td>
+              <td class="col-level">{{ row.jobLevel }}</td>
+              <td class="col-experience">{{ row.experience }}</td>
+              <td class="col-deadline">{{ formatDeadline(row.deadline) }}</td>
+              <td class="col-contact">{{ row.contactPersonName }}</td>
+              <td class="col-phone">{{ row.phoneNumber }}</td>
+            </tr>
+            } @empty {
+            <tr>
+              <td colspan="11" class="empty-state">
+                <div class="empty-content">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                  <p>No records found for the selected criteria.</p>
+                </div>
+              </td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      @if (totalPages > 1) {
+      <div class="table-controls table-controls--bottom">
+        <div class="pagination-info">
+          Showing {{ (currentPage - 1) * pageSize + 1 }} – {{ getEndRecord() }} of {{ totalJobs | number }} records
+        </div>
+        <div class="pagination">
+          <button class="page-btn nav-btn" (click)="prevPage()" [disabled]="currentPage === 1" title="Previous">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+          @for (page of visiblePages; track page) {
+          @if (page !== '...') {
+          <button class="page-btn" [class.active]="currentPage === page" (click)="goToPage(page)">{{ page }}</button>
+          } @else {
+          <span class="page-ellipsis">…</span>
+          }
+          }
+          <button class="page-btn nav-btn" (click)="nextPage()" [disabled]="currentPage === totalPages" title="Next">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      }
+      }
+      }
+    </div>
+  </div>
+</div>
