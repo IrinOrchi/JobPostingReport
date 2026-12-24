@@ -11,9 +11,16 @@
 .report-top-nav__inner {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: space-between;
+  gap: 12px;
   max-width: 1600px;
   margin: 0 auto;
+}
+
+.report-top-nav__tabs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .report-nav-btn {
@@ -44,9 +51,35 @@
   }
 }
 
+.home-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: #0369a1;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 7px 16px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(3, 105, 161, 0.25);
+  background: #f0f9ff;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #0369a1;
+    color: #ffffff;
+    border-color: #0369a1;
+    box-shadow: 0 4px 12px rgba(3, 105, 161, 0.30);
+  }
+}
+
 @media (max-width: 640px) {
   .report-top-nav {
     padding: 10px 16px;
+  }
+
+  .report-top-nav__inner {
+    flex-wrap: wrap;
   }
 
   .report-nav-btn {
